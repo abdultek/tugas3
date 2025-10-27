@@ -81,13 +81,7 @@ public class PengaduanMasyarakat {
         ArrayList<Laporan> list = new ArrayList<>();
 
         while (true) {
-            System.out.println("\n=== Sistem Pengaduan Masyarakat ===");
-            System.out.println("1. Ajukan Laporan");
-            System.out.println("2. Cek Daftar Laporan");
-            System.out.println("3. Keluar");
-            System.out.print("Pilih menu: ");
-            int pilih = sc.nextInt();
-            sc.nextLine(); // membersihkan newline
+            int pilih = getPilih(sc);
 
             if (pilih == 1) {
                 ajukanLaporan(sc, list);
@@ -101,6 +95,17 @@ public class PengaduanMasyarakat {
             }
         }
         sc.close();
+    }
+
+    private static int getPilih(Scanner sc) {
+        System.out.println("\n=== Sistem Pengaduan Masyarakat ===");
+        System.out.println("1. Ajukan Laporan");
+        System.out.println("2. Cek Daftar Laporan");
+        System.out.println("3. Keluar");
+        System.out.print("Pilih menu: ");
+        int pilih = sc.nextInt();
+        sc.nextLine(); // membersihkan newline
+        return pilih;
     }
 
     /**
